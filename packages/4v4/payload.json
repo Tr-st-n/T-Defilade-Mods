@@ -1,0 +1,9 @@
+{
+  "id": "four_v_four",
+  "name": "4v4",
+  "version": "0.3.2",
+  "about": "Four players a side in Skirmish RTS and Frontlines lobbies. Bots can fill the seats.",
+  "neededBy": "Everyone in a 4v4 lobby",
+  "supportedBuilds": ["27568766", "27669923"],
+  "requires": ["core"]
+}

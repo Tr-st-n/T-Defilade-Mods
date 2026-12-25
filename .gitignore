@@ -1,0 +1,6 @@
+build/
+release/*.zip
+release/*/
+dev/old-logging-payload/
+dev/retired/
+dev/plugins/research/
