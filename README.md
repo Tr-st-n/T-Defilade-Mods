@@ -7,7 +7,7 @@ An early test version, and an unofficial fan project: not made, endorsed or supp
 
 | Mod | What it does | Who needs it |
 |---|---|---|
-| **4v4** | Four players a side in Skirmish RTS and Frontlines lobbies. Bots can fill the seats. | Everyone in a 4v4 lobby |
+| **4v4 to 6v6** | Up to six players a side in Skirmish RTS and Frontlines lobbies, and clearer team colours. Bots can fill the seats. | Everyone in a lobby of 4v4 or more |
 
 Works with Defilade **v0.1.261**, **v0.1.274** and **v0.1.275**.
 
@@ -20,8 +20,11 @@ Works with Defilade **v0.1.261**, **v0.1.274** and **v0.1.275**.
 Windows may warn about a file from the internet, because it isn't signed: *More info > Run anyway*.
 
 Then press **PLAY**, or start the game from Steam as always. The main menu says which mods are on.
-For 4v4, host a Skirmish RTS or Frontlines lobby and step the team size past 3v3. 4v4 lobbies are left out of the public
-list, so invite friends through Steam. 4v4 has been tested with bots, not yet with eight people.
+For 4v4, 5v5 or 6v6, host a Skirmish RTS or Frontlines lobby and step the team size past 3v3. These lobbies are left out of
+the public list, so invite friends through Steam. 6v6 has been tested with bots, not yet with twelve people.
+
+West is always blue, green, cyan, navy, mint or teal, and East red, yellow, magenta, orange, pink or brown, in every match
+while the mod is on. In 3v3 and smaller, players without the mod still see the game's own colours.
 
 To remove everything, press **Uninstall** in the launcher.
 
@@ -39,7 +42,7 @@ usual meanwhile. When a new version of the mods is out, the launcher offers it.
 - The launcher asks GitHub for the newest version each time it opens. It sends nothing about you or your game, and
   downloads only when you press UPDATE.
 - The loader and the mods make no internet connections of their own. In a lobby, players' games tell each other which mods
-  they have, through Steam, so that a 4v4 can't start while somebody lacks the mod.
+  they have, through Steam, so that a match of 4v4 or more can't start while somebody lacks the mod.
 
 ## Something wrong?
 
@@ -53,7 +56,7 @@ Read them before posting: they can contain your Windows user name in folder path
 |---|---|
 | `hook/`, `build.ps1` | the loader DLL, and how to build it (Visual Studio C++ tools) |
 | `packages/core` | the plugin loader; `core.gd` explains how a plugin is made |
-| `packages/4v4` | the 4v4 plugin |
+| `packages/4v4` | the 4v4 to 6v6 plugin |
 | `defilade-mod.ps1` | backs up, installs, repairs, removes |
 | `launcher.ps1`, `update.ps1` | the launcher, and its updates |
 | `tests/` | tests for the installer and the launcher; they use a made-up game folder |

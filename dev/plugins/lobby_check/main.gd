@@ -7,7 +7,9 @@ var MS
 var bad := 0
 const G := "experimental_frontal"
 func t(s) -> String: return var_to_str(s).replace("\n", " ")
-func early(c) -> void: core = c
+func early(c) -> void:
+	core = c
+	if Engine.has_singleton("Steam"): Engine.unregister_singleton("Steam")
 func needs_match(_l): return false
 func tick(): await get_tree().create_timer(0.3).timeout
 func check(what, ok):
@@ -47,10 +49,10 @@ func start(c) -> void:
 	check("lobby fitted", plug._fit(lb, "front_lobby.gd") and lb.dfl_matching == matching)
 	check("our list is in the lobby: %s" % link.mdata.get("dfl"), '"four_v_four"' in str(link.mdata.get("dfl")))
 	var fr := []
-	for k in 4:
+	for k in 6:
 		plug.watch(lb, sess); await tick()
 		fr.append("%d:%d:%s" % [lb.front_seats(), link.limit, link.data["game"]]); lb.step_front_seats(); await tick()
-	check("Frontlines goes 2, 3, 4, 2 a side: %s" % t(fr), fr == ["2:4:defilade", "3:6:defilade", "4:8:defilade_4v4_plugin", "2:4:defilade"])
+	check("Frontlines goes 2 to 6 a side and back: %s" % t(fr), fr == ["2:4:defilade", "3:6:defilade", "4:8:defilade_4v4_plugin", "5:10:defilade_4v4_plugin", "6:12:defilade_4v4_plugin", "2:4:defilade"])
 	while lb.front_seats() != 4: lb.step_front_seats(); await tick()
 	var FB = load("res://scripts/logistics/front_bots.gd")
 	for side in 2:
@@ -65,14 +67,14 @@ func start(c) -> void:
 		check("friend with %s: '%s'" % [c2[0], why], (c2[2] in why and why != "") if c2[2] != "" else why == "")
 	link.friend_data = {}
 	check("the lobby itself refuses: '%s'" % lb.can_start(), lb.can_start() != "")
-	lb.step_front_seats(); await tick()
+	while lb.front_seats() != 2: lb.step_front_seats(); await tick()
 	check("2v2 doesn't ask for it", matching.mismatch(lb) == "")
 	link.friend = 0; while lb.front_seats() != 4: lb.step_front_seats(); await tick()
 	check("Frontlines with seven bots can start '%s'" % lb.can_start(), lb.can_start() == "" and str(FB.book(lb).forces) == "[4, 4]")
 	plug.watch(lb, sess)
 	lb.set_map_word("SKIRMISH RTS", true); await tick()
 	var lays := []
-	for k in 8: lays.append("%s:%s" % [link.data.get("slay", "-"), link.limit]); R.step_layout(lb); await tick()
+	for k in 10: lays.append("%s:%s" % [link.data.get("slay", "-"), link.limit]); R.step_layout(lb); await tick()
 	core.say("RTS", t(lays))
 	R.set_layout(lb, Vector2i(2, 4)); await tick()
 	check("lobby takes 4v4", R.layout(lb) == Vector2i(2, 4))

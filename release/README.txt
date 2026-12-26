@@ -1,7 +1,7 @@
 T DEFILADE MODS (early test version)
 
-Adds 4v4 to Skirmish RTS and Frontlines lobbies. Made for Defilade v0.1.275 on Windows.
-Everyone in a 4v4 lobby needs this mod and the same version of the game. The match won't start while somebody lacks it.
+Adds 4v4, 5v5 and 6v6 to Skirmish RTS and Frontlines lobbies, and clearer team colours. Made for Defilade v0.1.275 on Windows.
+Everyone in a lobby of 4v4 or more needs this mod and the same version of the game. The match won't start while somebody lacks it.
 
 INSTALL
   1. Close Defilade.
@@ -12,8 +12,8 @@ INSTALL
 
 PLAY
   Press PLAY in the launcher, or start the game from Steam as always. Both use the mods you left on.
-  Host a lobby, choose SKIRMISH RTS or FRONTLINES, and step the team size past 3v3 to 4v4.
-  4v4 lobbies are not in the public list. Invite friends through Steam.
+  Host a lobby, choose SKIRMISH RTS or FRONTLINES, and step the team size past 3v3, up to 6v6.
+  Lobbies of 4v4 or more are not in the public list. Invite friends through Steam.
 
 GOOD TO KNOW
   The host's PC runs the whole battle, and big armies can slow it down. If that happens, set an army cap in the lobby.
