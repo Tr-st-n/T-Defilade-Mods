@@ -7,7 +7,7 @@ N=libgodotsteam.windows.template_release.x86_64.dll
 mkdir -p "$D"; rm -rf "$D/dfl" "$D/appdata" "$D/local"; mkdir -p "$D/dfl/plugins" "$D/appdata" "$D/local"
 cp "$G"/Defilade.exe "$G"/steam_api64.dll "$G"/libsentry*.dll "$D/"
 cp "${ORIGINAL_DLL:?set ORIGINAL_DLL to the original Steam DLL}" "$D/libgodotsteam.beforedfl.dll"
-cp "$R/packages/core/files/$N" "$D/"; cp "$R"/packages/core/files/dfl/*.* "$D/dfl/"
+cp "$R/packages/core/files/$N" "$D/"; cp "$R"/packages/core/files/dfl/* "$D/dfl/"
 for p in "$@"; do cp -r "$p" "$D/dfl/plugins/"; done
 [ "$(stat -c %s "$D/Defilade.pck" 2>/dev/null)" = "$(stat -c %s "$G/Defilade.pck")" ] || cp "$G/Defilade.pck" "$D/"
 [ -n "$ANY_VERSION" ] && touch "$D/dfl/ANY_VERSION"
