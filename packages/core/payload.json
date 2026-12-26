@@ -1,7 +1,7 @@
 {
   "id": "core",
   "name": "Defilade plugin loader",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "supportedBuilds": ["27568766", "27669923", "27672840"],
   "keepOriginalAs": {
     "libgodotsteam.windows.template_release.x86_64.dll": "libgodotsteam.beforedfl.dll"

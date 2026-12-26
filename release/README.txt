@@ -1,7 +1,8 @@
 T DEFILADE MODS (early test version)
 
-Adds 4v4, 5v5 and 6v6 to Skirmish RTS and Frontlines lobbies, and clearer team colours. Made for Defilade v0.1.275 on Windows.
-Everyone in a lobby of 4v4 or more needs this mod and the same version of the game. The match won't start while somebody lacks it.
+Adds 4v4, 5v5 and 6v6 to Skirmish RTS and Frontlines lobbies with clearer team colours, and drone cages and APS for
+tanks and IFVs. Made for Defilade v0.1.275 on Windows.
+Everyone in the lobby needs the same mods and the same version of the game. The match won't start while somebody lacks one.
 
 INSTALL
   1. Close Defilade.
@@ -15,9 +16,17 @@ PLAY
   Host a lobby, choose SKIRMISH RTS or FRONTLINES, and step the team size past 3v3, up to 6v6.
   Lobbies of 4v4 or more are not in the public list. Invite friends through Steam.
 
+CAGES & APS
+  For the Leopard, T-90, Bradley and BMP-3, in Skirmish RTS and Frontlines. Set the CAGE and APS switches in the buy menu,
+  then buy the vehicle as always. The price goes up by 10% for the cage and 30% for the APS.
+  Cage: takes 80% off drone hits, 70% off RPGs and 15% off guided missiles. Each side lasts 5 hits.
+  APS: shoots down 4 drones, RPGs or guided missiles, 5 seconds apart. Reloads at a base or an ammo truck.
+  Neither helps against shells and artillery. Bots don't buy them.
+  To host players who don't have this mod, turn it off in the launcher first.
+
 GOOD TO KNOW
   The host's PC runs the whole battle, and big armies can slow it down. If that happens, set an army cap in the lobby.
-  Tested with bots so far, not yet with eight people.
+  Tested with bots so far, not yet with a full lobby of people.
 
 AFTER A GAME UPDATE
   The mods switch themselves off on a version of the game they weren't tested on, and the main menu says so. The game

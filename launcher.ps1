@@ -14,6 +14,9 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Tool = Join-Path $Here 'defilade-mod.ps1'
 $Updater = Join-Path $Here 'update.ps1'
+# The release this launcher came in. The main menu of the game shows the one that is installed there.
+$Release = @('VERSION', 'release\VERSION' | ForEach-Object { Join-Path $Here $_ } | Where-Object { Test-Path -LiteralPath $_ } |
+        ForEach-Object { [IO.File]::ReadAllText($_).Trim() }) + '' | Select-Object -First 1
 
 [xml]$xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -52,7 +55,8 @@ $Updater = Join-Path $Here 'update.ps1'
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <DockPanel>
       <TextBlock x:Name="Build" DockPanel.Dock="Right" VerticalAlignment="Bottom" Foreground="#85837C" FontSize="13" Margin="0,0,0,4"/>
-      <TextBlock FontSize="28" FontWeight="Bold">T DEFILADE <Run Foreground="#EDB854" FontWeight="Normal">MODS</Run></TextBlock>
+      <TextBlock DockPanel.Dock="Left" FontSize="28" FontWeight="Bold">T DEFILADE <Run Foreground="#EDB854" FontWeight="Normal">MODS</Run></TextBlock>
+      <TextBlock x:Name="Version" VerticalAlignment="Bottom" Foreground="#B9B5AB" FontSize="16" Margin="10,0,0,4"/>
     </DockPanel>
     <Border Grid.Row="1" x:Name="Bar" Background="#1A1B1D" BorderThickness="4,0,0,0" BorderBrush="#85837C" Padding="16,13" Margin="0,18,0,22">
       <DockPanel>
@@ -75,7 +79,7 @@ $Updater = Join-Path $Here 'update.ps1'
 '@
 $Window = [Windows.Markup.XamlReader]::Load((New-Object Xml.XmlNodeReader $xaml))
 $UI = @{}
-foreach ($n in 'Page', 'Build', 'Bar', 'Fix', 'Head', 'Detail', 'List', 'Play', 'Repair', 'Remove') { $UI[$n] = $Window.FindName($n) }
+foreach ($n in 'Page', 'Version', 'Build', 'Bar', 'Fix', 'Head', 'Detail', 'List', 'Play', 'Repair', 'Remove') { $UI[$n] = $Window.FindName($n) }
 
 $App = @{ Status = $null; Busy = $false; Running = $false; Packs = @(); Names = @{}; Sure = $false; FixDo = $null; Error = $null; Note = $null; Newer = $null; Switches = @{} }
 function Brush([string]$Color) { (New-Object Windows.Media.BrushConverter).ConvertFromString($Color) }
@@ -230,6 +234,7 @@ function Show-State {
     $have = @(if ($s) { $s.installed })
     $plugins = @($have | Where-Object { $_.plugin })
     $on = @($plugins | Where-Object { $_.on })
+    $UI.Version.Text = $Release
     $UI.Build.Text = if (-not $s) { '' } elseif ($App.Names[$s.build]) { "Game $($App.Names[$s.build])" } else { "Game build $($s.build)" }
 
     $now = Get-Situation

@@ -55,6 +55,7 @@ try {
     $App.Running = $false       # the real game may be open while this runs
     Update-Status; Wait-Idle
     Check 'offers to install' ($UI.Fix.Content -eq 'INSTALL' -and -not $UI.Remove.IsEnabled -and -not $App.Switches['four'].IsEnabled)
+    Check 'shows its own version' ($UI.Version.Text -eq '1.0.0')
     Check 'names the game version' ($UI.Build.Text -eq 'Game v0.1'); Shot 'install'
     Press $UI.Fix
     Check 'installs' ((Text $dll) -eq 'hook' -and $UI.Head.Text -eq 'Ready to play with mods' -and $App.Switches['four'].IsChecked); Shot 'ready'

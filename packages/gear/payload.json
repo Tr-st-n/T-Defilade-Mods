@@ -1,0 +1,9 @@
+{
+  "id": "vehicle_gear",
+  "name": "Cages & APS",
+  "version": "0.2.0",
+  "about": "Buy tanks and IFVs with a drone cage, an active protection system, or both, in Skirmish RTS and Frontlines.",
+  "neededBy": "Everyone in the lobby",
+  "supportedBuilds": ["27672840"],
+  "requires": ["core"]
+}
