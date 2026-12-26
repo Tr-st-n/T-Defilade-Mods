@@ -46,7 +46,8 @@ function Find-Game {
             ForEach-Object { $_.Groups[1].Value -replace '\\\\', '\' }
     }
     foreach ($lib in $libs) {
-        $acf = Join-Path $lib "steamapps\appmanifest_$AppId.acf"
+        # Steam keeps libraries on drives that are gone. Join-Path fails on those, Combine does not.
+        $acf = [IO.Path]::Combine($lib, "steamapps\appmanifest_$AppId.acf")
         if (Test-Path -LiteralPath $acf) {
             $m = [regex]::Match([IO.File]::ReadAllText($acf), '"installdir"\s+"([^"]+)"')
             if ($m.Success) { return (Join-Path $lib "steamapps\common\$($m.Groups[1].Value)") }

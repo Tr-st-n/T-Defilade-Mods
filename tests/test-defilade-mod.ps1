@@ -115,6 +115,14 @@ try {
     Reset; Tool install $P
     Get-ChildItem "$state\backups" -Recurse -File | ForEach-Object { [IO.File]::WriteAllText($_.FullName, 'damaged') }
     Check 'a damaged backup is never restored' ((Fails { Tool uninstall } '*missing or damaged*') -and (Text $dll) -eq 'hook')
+    # Find-Game on its own, with a made-up Steam that lists a library on a drive that does not exist, before the real one.
+    Reset
+    $find = [Management.Automation.Language.Parser]::ParseFile($tool, [ref]$null, [ref]$null).Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Find-Game' }, $true)
+    $gone = [string](90..68 | ForEach-Object { [char]$_ } | Where-Object { -not (Test-Path -LiteralPath "${_}:\") } | Select-Object -First 1)
+    Put "$root\steam\steamapps\libraryfolders.vdf" ("`"path`" `"${gone}:\\SteamLibrary`"`n`"path`" `"" + $root.Replace('\', '\\') + '"')
+    Put "$root\steamapps\appmanifest_5246700.acf" '"installdir" "Defilade"'
+    $found = & { function Get-ItemProperty { [pscustomobject]@{ SteamPath = "$root\steam" } }; $AppId = '5246700'; . ([scriptblock]::Create($find.Extent.Text)); try { Find-Game } catch { "$_" } }
+    Check 'a Steam library on a missing drive is skipped' ($found -eq $game)
 }
 finally { if (Test-Path -LiteralPath $root) { Remove-Item -LiteralPath $root -Recurse -Force } }
 
