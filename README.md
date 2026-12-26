@@ -9,7 +9,7 @@ An early test version, and an unofficial fan project: not made, endorsed or supp
 |---|---|---|
 | **4v4** | Four players a side in Skirmish RTS and Frontlines lobbies. Bots can fill the seats. | Everyone in a 4v4 lobby |
 
-Works with Defilade **v0.1.261** and **v0.1.274**.
+Works with Defilade **v0.1.261**, **v0.1.274** and **v0.1.275**.
 
 ## Install
 

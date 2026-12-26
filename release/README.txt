@@ -1,6 +1,6 @@
 T DEFILADE MODS (early test version)
 
-Adds 4v4 to Skirmish RTS and Frontlines lobbies. Made for Defilade v0.1.274 on Windows.
+Adds 4v4 to Skirmish RTS and Frontlines lobbies. Made for Defilade v0.1.275 on Windows.
 Everyone in a 4v4 lobby needs this mod and the same version of the game. The match won't start while somebody lacks it.
 
 INSTALL
