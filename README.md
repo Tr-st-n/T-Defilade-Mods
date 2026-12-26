@@ -10,7 +10,7 @@ An early test version, and an unofficial fan project: not made, endorsed or supp
 | **4v4 to 6v6** | Up to six players a side in Skirmish RTS and Frontlines lobbies, and clearer team colours. Bots can fill the seats. | Everyone in a lobby of 4v4 or more |
 | **Cages & APS** | Buy tanks and IFVs with a drone cage, an active protection system, or both, in Skirmish RTS and Frontlines. | Everyone in the lobby, whatever its size |
 
-Works with Defilade **v0.1.275**.
+Works with Defilade **v0.1.275** and **v0.1.277**.
 
 ## Install
 

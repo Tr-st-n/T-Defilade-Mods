@@ -1,7 +1,7 @@
 T DEFILADE MODS (early test version)
 
 Adds 4v4, 5v5 and 6v6 to Skirmish RTS and Frontlines lobbies with clearer team colours, and drone cages and APS for
-tanks and IFVs. Made for Defilade v0.1.275 on Windows.
+tanks and IFVs. Made for Defilade v0.1.277 on Windows.
 Everyone in the lobby needs the same mods and the same version of the game. The match won't start while somebody lacks one.
 
 INSTALL

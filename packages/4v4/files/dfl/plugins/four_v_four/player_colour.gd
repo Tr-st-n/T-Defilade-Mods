@@ -39,6 +39,9 @@ static var teams_on:
 static var old_row:
 	get: return real.old_row
 	set(v): real.old_row = v
+static var rebel_row_on:            # from v0.1.277 on
+	get: return real.rebel_row_on
+	set(v): real.rebel_row_on = v
 static var per_team:
 	get: return real.per_team
 	set(v): real.per_team = v
