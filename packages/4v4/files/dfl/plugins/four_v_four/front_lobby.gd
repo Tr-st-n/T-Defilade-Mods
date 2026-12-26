@@ -59,7 +59,8 @@ func _taken_but(seat: String) -> Dictionary:
 	return out
 
 ## The host deals the colours: people get what they asked for, whoever has it already first, and an army whose own colour is
-## taken gets a free one. The game's own stops at ten colours and leaves people the other side's.
+## taken gets a free one. Every seat gets one, bots too: the lobby page shows a seat without in the game's old side colour.
+## The game's own stops at ten colours and leaves people the other side's.
 func _settle_colours() -> void:
 	if not two_sides():
 		super._settle_colours()
@@ -87,6 +88,7 @@ func _settle_colours() -> void:
 		for s in rest:
 			var own: int = pc.dealt(side, force_of(s))
 			if own in free:
+				out[s] = own
 				free.erase(own)
 			else:
 				moved.append(s)
