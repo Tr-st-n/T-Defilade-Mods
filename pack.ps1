@@ -1,6 +1,8 @@
 # Builds the zip for players: release\T-Defilade-Mods-<release\VERSION>.zip
 $ErrorActionPreference = 'Stop'
 $version = (Get-Content -Raw "$PSScriptRoot\release\VERSION").Trim()
+# The game's main menu shows this one.
+if ((Get-Content -Raw "$PSScriptRoot\packages\core\files\dfl\RELEASE").Trim() -ne $version) { throw "packages\core\files\dfl\RELEASE doesn't say $version" }
 $name = "T-Defilade-Mods-$version"
 $stage = Join-Path $PSScriptRoot "build\$name"
 if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }

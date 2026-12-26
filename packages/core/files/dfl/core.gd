@@ -80,9 +80,13 @@ func _ready() -> void:
 func _start() -> void:
 	if _in_window:
 		var on := plugins.values().map(func(p): return "%s %s" % [p.info.get("name", p.info.id), p.info.get("version", "?")])
+		var here := (get_script() as Script).resource_path.get_base_dir()
+		var release := FileAccess.get_file_as_string(here.path_join("RELEASE")).strip_edges() if FileAccess.file_exists(here.path_join("RELEASE")) else ""
+		say("core", "T Defilade Mods %s" % release)
+		var title := ("T DEFILADE MODS " + release).strip_edges()
 		var notice: Node = load((get_script() as Script).resource_path.get_base_dir().path_join("notice.gd")).new()
 		notice.name = "notice"
-		notice.setup("MODDED  \u00b7  " + "  \u00b7  ".join(on) if not on.is_empty() else "MODS OFF", "\n".join(_wrong))
+		notice.setup("  \u00b7  ".join([title] + (on if not on.is_empty() else ["MODS OFF"])), "\n".join(_wrong))
 		add_child(notice)
 	if not plugins.is_empty():
 		var matching: Node = load((get_script() as Script).resource_path.get_base_dir().path_join("matching.gd")).new()

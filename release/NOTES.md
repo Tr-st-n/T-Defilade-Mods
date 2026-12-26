@@ -1,5 +1,7 @@
 Fixes the lobby colours: bots, and players who had not picked a colour, all showed in the same blue or orange. Now every seat shows the colour it will have in the match. The matches themselves were not affected.
 
+The main menu now also shows the version of T Defilade Mods itself, next to the version of each mod.
+
 New since 0.5.2: **5v5 and 6v6** in Skirmish RTS and Frontlines, and team colours that tell the sides apart. West is blue, green, cyan, navy, mint and teal. East is red, yellow, magenta, orange, pink and brown.
 
 - Works with Defilade v0.1.261, v0.1.274 and v0.1.275. On any other version the mods stay off and the game works as usual.
