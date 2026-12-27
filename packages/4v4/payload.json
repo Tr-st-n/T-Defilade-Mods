@@ -1,7 +1,7 @@
 {
   "id": "four_v_four",
   "name": "4v4 to 6v6",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "about": "Up to six players a side in Skirmish RTS and Frontlines lobbies, and clearer team colours. Bots can fill the seats.",
   "neededBy": "Everyone in a lobby of 4v4 or more",
   "supportedBuilds": ["27568766", "27669923", "27672840", "27690032"],

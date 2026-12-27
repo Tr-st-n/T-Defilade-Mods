@@ -141,10 +141,14 @@ static func nobody_word(b: Dictionary, side_names = null) -> String:
 
 static func seat_session(s, b: Dictionary, my_seat: String) -> void:
 	real.seat_session(s, b, my_seat)
+	_note_generals(b.get("forces", [0]), b.get("bots", {}), b.place)
+
+static func _note_generals(forces: Array, bots: Dictionary, place: Dictionary) -> void:
 	generals = {}
-	if b.get("forces", [0]).max() > 3:
-		for seat in b.get("bots", {}):
-			generals.get_or_add(seat_side(seat), {})[b.place[seat]] = b.bots[seat]
+	if forces.max() > 3:
+		for seat in bots:
+			if place.has(seat):
+				generals.get_or_add(seat_side(seat), {})[place[seat]] = bots[seat]
 
 ## While a match starts, rts_seat.gd's `read` writes down which general plays which army, and leaves out those past the third.
 ## It asks `seat_side` about each seat as it goes, and makes the generals right after, so that is where the missing ones go in.
@@ -159,15 +163,23 @@ static func _keep_generals() -> void:
 
 static func seat_offline(g) -> void:
 	real.seat_offline(g)
+	var session = load("res://scripts/core/net.gd").get("session")
+	if session == null or session.is_client():           # a window that joined a battle got its seat from there
+		return
+	# A lobby's battle runs in its own process, and has its seats from the lobby by now. The original (up to v0.1.277) seats it
+	# again as a match without a lobby, with the host in the first seat of the west. So here the lobby's seats go back in.
+	var split = load("res://scripts/core/mp_split.gd")
+	var given = split.get("_mp")
+	if split.get("child") == true and given is Dictionary and not given.is_empty():
+		split._seats_on(session, given)
+		_note_generals(given.get("forces", [0]), given.get("bots", {}), given.get("place", {}))
+		return
 	# The original seats at most three a side here, so more are seated once more, by our own book.
 	var cfg = g.cfg
 	if cfg == null:
 		return
 	var k: int = cfg.page_seats if big(Vector2i(cfg.page_sides, cfg.page_seats)) else cfg.side_seats
-	if not big(Vector2i(2, k)):
-		return
-	var session = load("res://scripts/core/net.gd").get("session")
-	if session != null:
+	if big(Vector2i(2, k)):
 		seat_session(session, book(2, k, {"w1": 1}, cfg.seat_fill, cfg.seat_bots, not cfg.seat_bots.is_empty()), "w1")
 
 static func general_holds(g, team: int, force: int) -> bool:
