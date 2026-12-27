@@ -9,8 +9,11 @@ An early test version, and an unofficial fan project: not made, endorsed or supp
 |---|---|---|
 | **4v4 to 6v6** | Up to six players a side in Skirmish RTS and Frontlines lobbies, and clearer team colours. Bots can fill the seats. | Everyone in a lobby of 4v4 or more |
 | **Cages & APS** | Buy tanks and IFVs with a drone cage, an active protection system, or both, in Skirmish RTS and Frontlines. | Everyone in the lobby, whatever its size |
+| **Even Ground** | Weapons work the same in Skirmish and Frontlines. | Everyone in the lobby, whatever its size |
+| **Better Anti-Air** | Anti-air that can stop an air strike before the bombs drop. Works on top of Even Ground. | Everyone in the lobby, whatever its size |
+| **Better Artillery** | Artillery and drones reach further. Works on top of Even Ground. | Everyone in the lobby, whatever its size |
 
-Works with Defilade **v0.1.275** and **v0.1.277**.
+Works with Defilade **v0.1.277**.
 
 ## Install
 
@@ -39,6 +42,28 @@ price goes up by what you chose. Bots don't buy either.
 
 Neither helps against shells and artillery. While this mod is on, a match you host can't start until everybody in the lobby
 has it, so turn it off in the launcher to host players without it.
+
+### Even Ground, Better Anti-Air and Better Artillery
+
+**Even Ground** gives Frontlines the fighting rules of Skirmish: the same ranges, damage and accuracy. Prices, men, building
+times, weather and how to win stay different. **Better Anti-Air** and **Better Artillery** change both modes and need Even
+Ground: the launcher turns it on with them, and turns them off with it.
+
+| Range | Skirmish without mods | Frontlines without mods | With all three, both modes |
+|---|---|---|---|
+| Tank gun, at vehicles | 264 m | 422 m | 264 m |
+| Bradley and BMP-3 missile | 194 m | 346 m | 194 m |
+| Flakpanzer | 230 m | 230 m | 440 m |
+| KUB | 260 m | 260 m | 440 m |
+| Shoulder-fired, at jets / helicopters | 160 m | 160 m | 320 / 256 m |
+| TOS | 188 m | 220 m | 250 m |
+| Mortar | 250 m | 1.4 km | 275 m |
+| Katyusha | 272 m | 16 km | 310 m |
+| M119 | 520 m | 30 km | 535 m |
+| Grad | 272 m | 20 km | 540 m |
+
+Anti-air also locks on faster and hits more often, and the Flakpanzer can shoot down guided bombs. FPV drones fly for 144
+seconds instead of 82, and the sniper team's scout drone stays up longer too. These three are new, so expect the balance to change.
 
 To remove everything, press **Uninstall** in the launcher.
 
@@ -72,6 +97,7 @@ Read them before posting: they can contain your Windows user name in folder path
 | `packages/core` | the plugin loader; `core.gd` explains how a plugin is made |
 | `packages/4v4` | the 4v4 to 6v6 plugin |
 | `packages/gear` | the Cages & APS plugin |
+| `packages/even_ground`, `packages/better_aa`, `packages/better_arty` | Even Ground and the two plugins that need it |
 | `defilade-mod.ps1` | backs up, installs, repairs, removes |
 | `launcher.ps1`, `update.ps1` | the launcher, and its updates |
 | `tests/` | tests for the installer and the launcher; they use a made-up game folder |

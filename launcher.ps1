@@ -78,6 +78,7 @@ $Release = @('VERSION', 'release\VERSION' | ForEach-Object { Join-Path $Here $_ 
 </Window>
 '@
 $Window = [Windows.Markup.XamlReader]::Load((New-Object Xml.XmlNodeReader $xaml))
+$Window.Height = [Math]::Min(850, [Windows.SystemParameters]::WorkArea.Height)
 $UI = @{}
 foreach ($n in 'Page', 'Version', 'Build', 'Bar', 'Fix', 'Head', 'Detail', 'List', 'Play', 'Repair', 'Remove') { $UI[$n] = $Window.FindName($n) }
 
@@ -298,6 +299,8 @@ function Add-Row($Item) {
     if (Get-Field $pack 'about') { $lines += , @($pack.about, 14, '#B9B5AB') }
     $small = "Version $($Item.version)"
     if (Get-Field $pack 'neededBy') { $small += "   |   Needed by: $($pack.neededBy.Substring(0, 1).ToLower() + $pack.neededBy.Substring(1))" }
+    $needs = @(Get-Field $pack 'requires' | Where-Object { $_ -and $_ -ne 'core' } | ForEach-Object { $n = $_; $App.Packs | Where-Object { $_.id -eq $n } | ForEach-Object { $_.name } })
+    if ($needs.Count) { $small += "   |   Works on top of: $($needs -join ', ')" }
     $lines += , @($small, 13, '#85837C')
     foreach ($l in $lines) {
         $t = New-Object Windows.Controls.TextBlock

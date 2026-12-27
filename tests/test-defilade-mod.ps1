@@ -98,6 +98,25 @@ try {
     Put $dll 'hook'; Tool disable @{ Id = 'plug' }; Tool uninstall
     Check 'removing one that is off leaves nothing' (-not (Test-Path "$game\dfl") -and (Text $dll) -eq 'original')
 
+    # top requires plug, which requires test
+    function Reset-Three {
+        Reset-Two; Put "$plug\files\dfl\plugins\plug\main.gd" 'plug'
+        Put "$root\top\payload.json" '{"id":"top","name":"Top","version":"1.0.0","supportedBuilds":["100","101"],"requires":["test","plug"]}'
+        Put "$root\top\files\dfl\plugins\top\main.gd" 'top'
+    }
+    function On { @((State).installed | Where-Object { $_.plugin -and $_.on } | ForEach-Object { $_.id } | Sort-Object) -join ' ' }
+    Reset-Three; Tool install @{ Payload = @($pay, "$root\top", $plug) }
+    Check 'packages go in after the ones they need' ((On) -eq 'plug top')
+    Tool disable @{ Id = 'plug' }
+    Check 'turning one off turns off what needs it' ((On) -eq '')
+    Tool enable @{ Id = 'plug' }
+    Check 'turning it on leaves the other off' ((On) -eq 'plug')
+    Tool disable @{ Id = 'plug' }; Tool enable @{ Id = 'top' }
+    Check 'turning one on turns on what it needs' ((On) -eq 'plug top')
+    Tool disable @{ Id = 'top' }
+    Check 'turning that off leaves what it needs on' ((On) -eq 'plug')
+    Reset-Three; Put "$plug\payload.json" '{"id":"plug","name":"Plug","version":"1.0.0","supportedBuilds":["100","101"],"requires":["top"]}'
+    Check 'packages that need each other are refused' ((Fails { Tool install @{ Payload = @($pay, "$root\top", $plug) } } '*require each other*') -and (Text $dll) -eq 'original')
     Reset; Set-Build 999
     Check 'unsupported build is refused' ((Fails { Tool install $P } '*does not list game build*') -and (Text $dll) -eq 'original')
     Reset; Tool install $P; Set-Build 999

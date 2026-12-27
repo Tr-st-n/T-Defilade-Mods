@@ -1,0 +1,9 @@
+{
+  "id": "even_ground",
+  "name": "Even Ground",
+  "version": "0.1.0",
+  "about": "Weapons work the same in Skirmish and Frontlines.",
+  "neededBy": "Everyone in the lobby",
+  "supportedBuilds": ["27690032"],
+  "requires": ["core"]
+}

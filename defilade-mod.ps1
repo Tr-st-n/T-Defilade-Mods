@@ -288,12 +288,22 @@ switch ($Action) {
         if (-not $r) { throw "'$Id' is not installed." }
         $off = Get-OffPath $r
         if (-not $off) { throw "$($r.name) can't be turned off by itself." }
-        if ($Action -eq 'enable') { if (Test-Path -LiteralPath $off) { Remove-Item -LiteralPath $off -Force } }
-        else {
-            New-Item -ItemType Directory -Force -Path (Split-Path $off) | Out-Null
-            [IO.File]::WriteAllText($off, '')
+        # On goes with what it requires, off with what requires it.
+        $go = @($r); $grew = $true
+        while ($grew) {
+            $more = @($records | Where-Object {
+                    $x = $_; $go -notcontains $x -and (Get-OffPath $x) -and $(if ($Action -eq 'enable') { @($go | Where-Object { @($_.requires) -contains $x.id }).Count } else { @($go | Where-Object { @($x.requires) -contains $_.id }).Count }) })
+            $go += $more; $grew = $more.Count -gt 0
         }
-        Write-Host "$($r.name) is $(if ($Action -eq 'enable') { 'on' } else { 'off' }) from the next start of the game."
+        foreach ($x in $go) {
+            $off = Get-OffPath $x
+            if ($Action -eq 'enable') { if (Test-Path -LiteralPath $off) { Remove-Item -LiteralPath $off -Force } }
+            else {
+                New-Item -ItemType Directory -Force -Path (Split-Path $off) | Out-Null
+                [IO.File]::WriteAllText($off, '')
+            }
+            Write-Host "$($x.name) is $(if ($Action -eq 'enable') { 'on' } else { 'off' }) from the next start of the game."
+        }
     }
     'uninstall' {
         $go = @($records | Where-Object { -not $Id -or $_.id -eq $Id })
@@ -308,6 +318,11 @@ switch ($Action) {
             if ($off -and (Test-Path -LiteralPath $off)) { Remove-Item -LiteralPath $off -Force }
             Uninstall-Mod $r
             Write-Host "Removed $($r.name) $($r.version)."
+        }
+        # Folders that the first package made and a later one still used.
+        foreach ($d in @($go | ForEach-Object { $_.createdDirs } | Where-Object { $_ } | Sort-Object Length -Descending | Select-Object -Unique)) {
+            $full = Join-Path $GameDir $d
+            if ((Test-Path -LiteralPath $full) -and -not @(Get-ChildItem -LiteralPath $full -Force).Count) { Remove-Item -LiteralPath $full -Force }
         }
     }
     default {
@@ -325,6 +340,14 @@ switch ($Action) {
         # powershell -File hands over a list as one text with commas
         $packs = @($Payload | ForEach-Object { if (Test-Path -LiteralPath $_) { $_ } else { $_ -split ',' } } | Where-Object { $_.Trim() } | ForEach-Object { Read-Payload $_.Trim() })
         $have = @($records | ForEach-Object { $_.id })
+        # Every package after the ones it requires, otherwise in the order they came in.
+        $left = $packs; $packs = @()
+        while ($left.Count) {
+            $ids = @($left | ForEach-Object { $_.Id })
+            $next = @($left | Where-Object { -not @($_.Requires | Where-Object { $ids -contains $_ }).Count } | Select-Object -First 1)
+            if (-not $next.Count) { throw "$($left[0].Name) and what it needs require each other." }
+            $packs += $next; $left = @($left | Where-Object { $_ -ne $next[0] })
+        }
         $owner = @{}
         foreach ($r in $records) { foreach ($f in @($r.files)) { $owner[$f.path] = $r.id } }
         foreach ($p in $packs) {

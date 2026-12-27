@@ -1,7 +1,7 @@
 T DEFILADE MODS (early test version)
 
 Adds 4v4, 5v5 and 6v6 to Skirmish RTS and Frontlines lobbies with clearer team colours, and drone cages and APS for
-tanks and IFVs. Made for Defilade v0.1.277 on Windows.
+tanks and IFVs, and stronger anti-air and artillery. Made for Defilade v0.1.277 on Windows.
 Everyone in the lobby needs the same mods and the same version of the game. The match won't start while somebody lacks one.
 
 INSTALL
@@ -23,6 +23,12 @@ CAGES & APS
   APS: shoots down 4 drones, RPGs or guided missiles, 5 seconds apart. Reloads at a base or an ammo truck.
   Neither helps against shells and artillery. Bots don't buy them.
   To host players who don't have this mod, turn it off in the launcher first.
+
+EVEN GROUND, BETTER ANTI-AIR, BETTER ARTILLERY
+  Even Ground: weapons in Frontlines get the ranges and damage they have in Skirmish. The other two need it.
+  Better Anti-Air: Flakpanzer, KUB and shoulder-fired missiles reach further, lock faster and hit more often.
+  Better Artillery: TOS, mortars, Katyusha and Grad reach further than in Skirmish, and drones stay up longer.
+  Everyone in the lobby needs the ones that are on.
 
 GOOD TO KNOW
   The host's PC runs the whole battle, and big armies can slow it down. If that happens, set an army cap in the lobby.
