@@ -19,6 +19,10 @@ func early(core) -> void:
 	var colours := load(colour_file) as Script
 	if colours != null:
 		colours.take_over_path(COLOUR)
+	var word_file: String = core.dir_of(ID).path_join("colour_word.gd")
+	var words := load(word_file) as Script
+	if words != null:
+		words.take_over_path(ROSTER)
 	var why: String = core.override(ID, MATCH_SEATS, core.dir_of(ID).path_join("match_seats.gd"), USERS)
 	if why != "":
 		core.problem(ID, "not working: " + why)
@@ -27,17 +31,34 @@ func early(core) -> void:
 	why = core.override(ID, COLOUR, colour_file, [])
 	if why != "":
 		core.problem(ID, "the team colours are not working: " + why)
+	if words != null:
+		words.take_over_path(word_file)
+	why = core.override(ID, ROSTER, word_file, [])
+	if why != "":
+		core.say(ID, "brown is still called orange: " + why)
+		return
+	# roster.gd extends the game's own list, so that one has to be in its place while it loads.
+	words.real.take_over_path(ROSTER)
+	_roster = load(core.dir_of(ID).path_join("roster.gd"))
+	words.take_over_path(ROSTER)
+	_words = words
+	if _roster == null or _roster.get_base_script() != words.real:
+		_roster = words.real
 
 
 const ROSTER := "res://scripts/ui/team_roster.gd"
+var _words: Script                 # colour_word.gd, once it is in
+var _roster: Script
 
 func start(_core_again) -> void:
 	get_tree().node_added.connect(_name_brown)
 
 
 func _name_brown(n: Node) -> void:
-	if n is CanvasLayer and n.get_script() != null and n.get_script().resource_path == ROSTER:
-		_fit(n, "roster.gd")
+	if _words != null and n.get_script() == _words:
+		var game = n.game
+		n.set_script(_roster)
+		n.game = game
 
 
 # While this player hosts a lobby for four a side or more: out of the public list, because without this plugin the game

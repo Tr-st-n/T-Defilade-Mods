@@ -1,4 +1,6 @@
-**Tanks and IFVs outrange rifles, and artillery reaches much further.** In Skirmish and Frontlines alike.
+**Brown is now called BROWN in the lobby**, not ORANGE.
+
+**New in 0.8.2: tanks and IFVs outrange rifles, and artillery reaches much further.** In Skirmish and Frontlines alike.
 
 | | Before | Now |
 |---|---|---|
@@ -14,13 +16,11 @@ Tanks and IFVs reach as far as before at other vehicles. The TOS stays at 250 m,
 
 The first two rows need **Even Ground**, the rest **Better Artillery**.
 
-Also: the list of players in a match no longer calls the brown player ORANGE.
-
 **Good to know**
 
 - Works with Defilade v0.1.277. On any other version the mods stay off and the game works as usual.
-- Everyone in the lobby needs 0.8.2.
+- Everyone in the lobby needs 0.8.3.
 
 **Already have the launcher working?** Close Defilade, open `LAUNCHER.bat` and press UPDATE.
 
-**New here?** Close Defilade, download `T-Defilade-Mods-0.8.2.zip` below, unzip it somewhere you will keep it, open `LAUNCHER.bat` and press INSTALL.
+**New here?** Close Defilade, download `T-Defilade-Mods-0.8.3.zip` below, unzip it somewhere you will keep it, open `LAUNCHER.bat` and press INSTALL.
