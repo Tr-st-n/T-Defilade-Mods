@@ -1,5 +1,5 @@
 extends Node
-# One set of fighting rules for Skirmish and Frontlines: Skirmish's. Prices, men, building times and how to win stay each mode's own.
+# One set of fighting rules for Skirmish and Frontlines: Skirmish's, with tanks and IFVs reaching as far at soldiers as in Frontlines. Prices, men, building times and how to win stay each mode's own.
 # Other plugins may change `ranges` in their start(), before a match.
 const ID := "even_ground"
 const FRONTLINES := 10         # match_config.gd Mode.CAMPAIGN
@@ -12,14 +12,40 @@ var _book: Script
 var _was := {}                 # the switches of _rules that we turn, as the game had them
 var _ours := false
 
-func early(c) -> void: core = c
+const REACH := "res://scripts/vehicles/front_reach.gd"
+const VEHICLE := "res://scripts/vehicles/vehicle.gd"
+var _stand: Script             # ours in place of the first
+var _hull: Script
+
+# Other plugins replace scripts too, and all of the game's use each other. So ours only holds its place until every plugin is
+# loaded, and then goes in properly.
+func early(c) -> void:
+	core = c
+	_stand = load(core.dir_of(ID).path_join("front_reach.gd"))
+	if _stand == null or ResourceLoader.has_cached(REACH): _stand = null; core.problem(ID, "tanks reach no further at soldiers")
+	else: _stand.take_over_path(REACH)
+
+func _ready() -> void:
+	if _stand == null: return
+	var file: String = core.dir_of(ID).path_join("front_reach.gd")
+	_stand.take_over_path(file)
+	var why: String = core.override(ID, REACH, file, [])
+	if why != "": _stand = null; core.problem(ID, "tanks reach no further at soldiers: " + why)
 
 func start(_c) -> void:
 	_reach = load("res://scripts/vehicles/front_reach.gd"); _rules = load("res://scripts/modes/skirmish_balance.gd"); _book = load("res://scripts/modes/campaign_book.gd")
 	if not (_has(_reach, ["allowed", "on"]) and _has(_rules, ["on", "economy", "list2"]) and _book != null and _book.i() != null):
 		core.problem(ID, "the rules of the two modes have moved in this version of the game"); return
 	_reach.allowed = false
+	if _stand != null:
+		_hull = load(core.dir_of(ID).path_join("hull.gd"))
+		if _hull == null or not _hull.can_instantiate(): core.problem(ID, "tanks reach no further at soldiers on this version of the game")
+		else: _hull.REACH = _stand; get_tree().node_added.connect(_added)
 	get_tree().process_frame.connect(_tick)
+
+# Before it gets ready, a vehicle doesn't know its kind yet, so all of them. It changes nothing for a truck.
+func _added(n: Node) -> void:
+	if n is CharacterBody3D and n.get_script() == _hull.get_base_script(): core.refit(n, _hull)
 
 func _has(s: Script, names: Array) -> bool:
 	if s == null: return false

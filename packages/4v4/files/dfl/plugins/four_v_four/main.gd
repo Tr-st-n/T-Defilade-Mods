@@ -29,6 +29,17 @@ func early(core) -> void:
 		core.problem(ID, "the team colours are not working: " + why)
 
 
+const ROSTER := "res://scripts/ui/team_roster.gd"
+
+func start(_core_again) -> void:
+	get_tree().node_added.connect(_name_brown)
+
+
+func _name_brown(n: Node) -> void:
+	if n is CanvasLayer and n.get_script() != null and n.get_script().resource_path == ROSTER:
+		_fit(n, "roster.gd")
+
+
 # While this player hosts a lobby for four a side or more: out of the public list, because without this plugin the game
 # can't seat them, and room for all the others in the match. Friends come in by invitation. Any other format gets the game's own values back.
 const NET_LOBBY := "res://scripts/core/net_lobby.gd"

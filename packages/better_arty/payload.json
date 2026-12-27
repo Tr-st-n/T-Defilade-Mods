@@ -1,7 +1,7 @@
 {
   "id": "better_arty",
   "name": "Better Artillery",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "about": "Artillery and drones reach further, in the order they do in real life.",
   "neededBy": "Everyone in the lobby",
   "supportedBuilds": ["27690032"],

@@ -9,7 +9,7 @@ An early test version, and an unofficial fan project: not made, endorsed or supp
 |---|---|---|
 | **4v4 to 6v6** | Up to six players a side in Skirmish RTS and Frontlines lobbies, and clearer team colours. Bots can fill the seats. | Everyone in a lobby of 4v4 or more |
 | **Cages & APS** | Buy tanks and IFVs with a drone cage, an active protection system, or both, in Skirmish RTS and Frontlines. | Everyone in the lobby, whatever its size |
-| **Even Ground** | Weapons work the same in Skirmish and Frontlines. | Everyone in the lobby, whatever its size |
+| **Even Ground** | Weapons work the same in Skirmish and Frontlines, and tanks and IFVs outrange rifles. | Everyone in the lobby, whatever its size |
 | **Better Anti-Air** | Anti-air that can stop an air strike before the bombs drop. Works on top of Even Ground. | Everyone in the lobby, whatever its size |
 | **Better Artillery** | Artillery and drones reach further. Works on top of Even Ground. | Everyone in the lobby, whatever its size |
 
@@ -45,22 +45,25 @@ has it, so turn it off in the launcher to host players without it.
 
 ### Even Ground, Better Anti-Air and Better Artillery
 
-**Even Ground** gives Frontlines the fighting rules of Skirmish: the same ranges, damage and accuracy. Prices, men, building
+**Even Ground** gives Frontlines the fighting rules of Skirmish: the same ranges, damage and accuracy. In both modes, tanks and
+IFVs see further and hit soldiers from further away than rifles can answer. Prices, men, building
 times, weather and how to win stay different. **Better Anti-Air** and **Better Artillery** change both modes and need Even
 Ground: the launcher turns it on with them, and turns them off with it.
 
 | Range | Skirmish without mods | Frontlines without mods | With all three, both modes |
 |---|---|---|---|
 | Tank gun, at vehicles | 264 m | 422 m | 264 m |
+| Tank gun and IFV cannon, at soldiers | 115 m | 184 m | 184 m |
+| How far tanks and IFVs see | 110 m | 177 m | 177 m |
 | Bradley and BMP-3 missile | 194 m | 346 m | 194 m |
 | Flakpanzer | 230 m | 230 m | 440 m |
 | KUB | 260 m | 260 m | 440 m |
 | Shoulder-fired, at jets / helicopters | 160 m | 160 m | 320 / 256 m |
 | TOS | 188 m | 220 m | 250 m |
-| Mortar | 250 m | 1.4 km | 275 m |
-| Katyusha | 272 m | 16 km | 310 m |
-| M119 | 520 m | 30 km | 535 m |
-| Grad | 272 m | 20 km | 540 m |
+| Mortar | 250 m | 1.4 km | 290 m |
+| Katyusha | 272 m | 16 km | 355 m |
+| M119 | 520 m | 30 km | 810 m |
+| Grad | 272 m | 20 km | 835 m |
 
 Anti-air also locks on faster and hits more often, and the Flakpanzer can shoot down guided bombs. FPV drones fly for 144
 seconds instead of 82, and the sniper team's scout drone stays up longer too. These three are new, so expect the balance to change.

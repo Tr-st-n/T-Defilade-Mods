@@ -1,8 +1,8 @@
 {
   "id": "even_ground",
   "name": "Even Ground",
-  "version": "0.1.0",
-  "about": "Weapons work the same in Skirmish and Frontlines.",
+  "version": "0.2.0",
+  "about": "Weapons work the same in Skirmish and Frontlines, and tanks and IFVs outrange rifles.",
   "neededBy": "Everyone in the lobby",
   "supportedBuilds": ["27690032"],
   "requires": ["core"]

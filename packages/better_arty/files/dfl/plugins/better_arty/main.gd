@@ -1,9 +1,9 @@
 extends Node
-# Artillery reaches further, in the order of real life: TOS 6 km, mortar 7, Katyusha 8.5, M119 19.5, Grad 20.
-# 250 m for the TOS, and the rest times (real / 6) to the power of 0.64. Drones stay in the air longer.
+# Artillery reaches further, in the proportions of real life: TOS 6 km, mortar 7, Katyusha 8.5, M119 19.5, Grad 20.
+# 250 m for the TOS and the same scale for the rest. Drones stay in the air longer.
 const ID := "better_arty"
-const REACH := {"tos": 250.0, "mortar": 275.0, "grad": 675.0, "gun": 535.0}      # the game takes 0.8 of the Grad's: 540
-const BOOK := {"tos": 250.0, "mortar": 275.0, "grad": 540.0, "artillery": 535.0, "scud": 374.0}
+const REACH := {"tos": 250.0, "mortar": 290.0, "grad": 1043.75, "gun": 810.0}     # the game takes 0.8 of the Grad's: 835
+const BOOK := {"tos": 250.0, "mortar": 290.0, "grad": 835.0, "artillery": 810.0, "scud": 567.0}
 const FPV := 1.75              # how much longer a battery lasts (82 s in the game)
 const SCOUT := 1.75            # (180 s)
 const OURS := {"res://scripts/vehicles/bm13_launcher.gd": "katyusha.gd", "res://scripts/weapons/fpv_pilot.gd": "pilot.gd"}

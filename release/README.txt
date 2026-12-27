@@ -25,9 +25,10 @@ CAGES & APS
   To host players who don't have this mod, turn it off in the launcher first.
 
 EVEN GROUND, BETTER ANTI-AIR, BETTER ARTILLERY
-  Even Ground: weapons in Frontlines get the ranges and damage they have in Skirmish. The other two need it.
+  Even Ground: weapons in Frontlines get the ranges and damage they have in Skirmish, and tanks and IFVs outrange
+  rifles in both. The other two need it.
   Better Anti-Air: Flakpanzer, KUB and shoulder-fired missiles reach further, lock faster and hit more often.
-  Better Artillery: TOS, mortars, Katyusha and Grad reach further than in Skirmish, and drones stay up longer.
+  Better Artillery: TOS, mortars, howitzers, Katyusha and Grad reach further than in Skirmish, and drones stay up longer.
   Everyone in the lobby needs the ones that are on.
 
 GOOD TO KNOW
